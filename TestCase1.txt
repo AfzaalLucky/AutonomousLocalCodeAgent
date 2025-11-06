@@ -1,108 +1,284 @@
-﻿How to create a Autonomous Code Review Agent using these stacks and components.
- 
-give me all files and folder structure with names as well implement all this step by step with minimal explanation but most the cod, use qdrant in docker other will be on locally.
- 
-Installations:
-OLLAMA locally with LLMA, and Mistral
-.NET CORE
-Visual Studio
-Visual Code
-MS SQL
-Qudrant (Docker)
-Postman
+﻿# Test Case 1 - Autonomous Local Code Agent
+
+## Overview
+This document contains test cases and usage examples for the Autonomous Local Code Agent.
+
+## Prerequisites
+- .NET 9 SDK installed
+- Docker Desktop running
+- Ollama installed with models (optional for AI review)
+- Postman or curl for testing
+
+## Project Structure
+```
+AutonomousLocalCodeAgent/
+├── LocalCodeAgent/           # Main API (.NET 9)
+│   ├── Agents/              # AI agent logic
+│   ├── Controllers/         # API endpoints
+│   ├── Services/            # Ollama, Qdrant, Code Analyzer
+│   ├── Tools/               # Agent tools (8 tools)
+│   └── appsettings.json     # Configuration
+├── BackupUI/                # Blazor Server UI
+│   ├── Components/Pages/    # UI pages
+│   └── wwwroot/            # Monaco Editor
+├── BuggyCode/              # Sample project for testing
+└── docker-compose.yml      # Qdrant database
+```
+
+## Setup Steps
+
+### 1. Start Qdrant (Vector Database)
+```bash
+docker-compose up -d
+```
+Verify: http://localhost:6333/dashboard
+
+### 2. Install and Start Ollama (Optional - for AI review only)
+```bash
+# Install Ollama
+curl -fsSL https://ollama.ai/install.sh | sh
+
+# Pull models
+ollama pull llama3.2:latest
+ollama pull mistral:latest
+ollama pull nomic-embed-text
+
+# Start Ollama service
+ollama serve
+```
+Verify: `curl http://localhost:11434/api/tags`
+
+### 3. Run the API
+```bash
+cd LocalCodeAgent
+dotnet run
+```
+API available at: https://localhost:5230
+Swagger UI: https://localhost:5230/swagger
+
+### 4. Run the Web UI
+```bash
+cd BackupUI
+dotnet run
+```
+UI available at: https://localhost:7077
+
 ---
 
-### Test with Postman
+## Test Cases
+
+### Test Case 1.1: Fast Code Analysis (No AI Required)
+**Endpoint**: `/api/agent/analyze`
+**Method**: POST
+**Description**: Quick analysis using dotnet build (2-5 seconds)
+
+**Request**:
 ```http
-POST http://localhost:5000/api/agent/review
+POST https://localhost:5230/api/agent/analyze
 Content-Type: application/json
 
 {
-  "directoryPath": "C:/path/to/your/sample-code"
+  "directoryPath": "/Users/muhammadafzal/Downloads/AutonomousLocalCodeAgent/BuggyCode"
 }
+```
 
+**Expected Response**:
+```json
+{
+  "projectPath": "/path/to/BuggyCode",
+  "analysisDate": "2025-11-06T17:30:00Z",
+  "totalFiles": 2,
+  "buildSucceeded": true,
+  "errorCount": 0,
+  "issueCount": 3,
+  "errors": [],
+  "issues": [
+    {
+      "file": "Program.cs",
+      "line": 15,
+      "severity": "Info",
+      "message": "Null-forgiving operator used",
+      "code": "var result = service.GetData()!;"
+    }
+  ],
+  "buildOutput": "Build succeeded..."
+}
+```
 
-### Test with Postman
-POST http://localhost:5000/api/agent/review
+**Status**: ✅ Fast, accurate, no AI needed
+
+---
+
+### Test Case 1.2: AI-Powered Code Review (Requires Ollama)
+**Endpoint**: `/api/agent/review`
+**Method**: POST
+**Description**: AI analyzes and suggests fixes (2-10 minutes)
+
+**Request**:
+```http
+POST https://localhost:5230/api/agent/review
 Content-Type: application/json
 
 {
-  "directoryPath": "C:/path/to/sample-code"
+  "directoryPath": "/Users/muhammadafzal/Downloads/AutonomousLocalCodeAgent/BuggyCode"
 }
+```
 
+**Expected Response**:
+```json
+{
+  "review": "Analyzed 2 C# files. Found 3 issues:\n1. Missing null check in Program.cs line 25\n2. Unused variable in HelloController.cs\n3. Missing async/await pattern\nCreated backups and applied fixes. Build verified successfully."
+}
+```
 
-###
-// Agents/LocalAgent.cs
-var task = $"""
-    You are an autonomous C# code reviewer.
-    Directory: {directory}
-    1. Scan all .cs files
-    2. Find bugs, style, performance issues
-    3. For each issue:
-       - Use 'auto_fix' → it will **automatically backup** original file
-       - Then apply fix
-       - Verify with 'run_code'
-    4. Final summary in <answer>...</answer>
-    """;
+**Status**: ✅ Requires Ollama running
 
- var task = $"""
-                    You are an autonomous C# code reviewer.
-                    Directory: {directory}
-                    1. Scan all .cs files
-                    2. Find issues
-                    3. For each:
-                       - Use 'auto_fix' → creates backup automatically
-                       - Verify with 'run_code'
-                       - If fix breaks → use 'restore_file' to revert
-                    4. Final summary in <answer>...</answer>
-                    """;
+---
 
-var task = $"""
-                    You are an autonomous C# code reviewer.
-                    Directory: {directory}
-                    1. Scan all .cs files
-                    2. Find issues
-                    3. For each:
-                       - Use 'auto_fix' → creates backup automatically
-                       - Verify with 'run_code'
-                       - If fix breaks → use 'restore_file' to revert
-                    4. Final summary in <answer>...</answer>
-                    """;
+### Test Case 1.3: List Backups
+**Endpoint**: `/api/agent/list-backups`
+**Method**: POST
 
-# Terminal 1
-dotnet run --project src/LocalCodeAgent
+**Request**:
+```http
+POST https://localhost:5230/api/agent/list-backups
+Content-Type: application/json
 
-# Terminal 2
-cd ui/BackupUI
-dotnet run
+{
+  "path": "/Users/muhammadafzal/Downloads/AutonomousLocalCodeAgent/BuggyCode/Program.cs"
+}
+```
 
-# Terminal 1 – API
-dotnet run --project src/LocalCodeAgent
+**Expected Response**:
+```json
+{
+  "files": [
+    {
+      "filePath": "/path/to/Program.cs",
+      "fileName": "Program.cs",
+      "backupList": [
+        "Program_backup_20251106_143000.cs",
+        "Program_backup_20251106_120000.cs"
+      ]
+    }
+  ]
+}
+```
 
-# Terminal 2 – UI
-cd ui/BackupUI
-dotnet run
+---
 
+### Test Case 1.4: Restore from Backup
+**Endpoint**: `/api/agent/restore-backup`
+**Method**: POST
 
-## Run
-1. `docker-compose up -d`  # Qdrant
-2. `dotnet run --project src/LocalCodeAgent`  # API
-3. `dotnet run --project ui/BackupUI`  # UI (or docker-compose)
-4. Browse: https://localhost:5001/backups
+**Request**:
+```http
+POST https://localhost:5230/api/agent/restore-backup
+Content-Type: application/json
 
-## UI Features
-- Load directory backups
-- View file + backup list
-- Restore latest
-- Delete all backups
+{
+  "path": "/Users/muhammadafzal/Downloads/AutonomousLocalCodeAgent/BuggyCode/Program.cs"
+}
+```
 
+**Expected Response**:
+```json
+{
+  "message": "Restored from: Program_backup_20251106_143000.cs"
+}
+```
 
-dotnet new blazor -o ui/BackupUI
-cd ui/BackupUI
-dotnet add package Microsoft.AspNetCore.Components.WebAssembly
-dotnet restore
+---
 
+### Test Case 1.5: Delete Backups
+**Endpoint**: `/api/agent/delete-backups`
+**Method**: POST
 
+**Request**:
+```http
+POST https://localhost:5230/api/agent/delete-backups
+Content-Type: application/json
+
+{
+  "path": "/Users/muhammadafzal/Downloads/AutonomousLocalCodeAgent/BuggyCode/Program.cs"
+}
+```
+
+**Expected Response**:
+```json
+{
+  "message": "Deleted 2 backups for Program.cs"
+}
+```
+
+---
+
+### Test Case 1.6: View File with Diff
+**Endpoint**: `/api/agent/view-file`
+**Method**: POST
+
+**Request**:
+```http
+POST https://localhost:5230/api/agent/view-file
+Content-Type: application/json
+
+{
+  "path": "/Users/muhammadafzal/Downloads/AutonomousLocalCodeAgent/BuggyCode/Program.cs"
+}
+```
+
+**Expected Response**:
+```json
+{
+  "current": "var builder = WebApplication.CreateBuilder(args);...",
+  "backup": "var builder = WebApplication.CreateBuilder(args);...",
+  "diff": "--- backup\n+++ current\n@@ -10,3 +10,4 @@\n+builder.Services.AddSwaggerGen();"
+}
+```
+
+---
+
+## Web UI Test Cases
+
+### Test Case 2.1: Load Backups via UI
+1. Open browser: https://localhost:7077
+2. Click "Backups" in navigation
+3. Enter directory path: `/Users/muhammadafzal/Downloads/AutonomousLocalCodeAgent/BuggyCode`
+4. Click "Load Backups"
+5. **Expected**: List of files with backup counts
+
+### Test Case 2.2: View File Comparison
+1. After loading backups, click any file
+2. **Expected**: Monaco Editor shows:
+   - Current version (left)
+   - Backup version (right)
+   - Inline diff highlighting
+   - Line numbers
+   - Minimap
+
+### Test Case 2.3: Switch Views
+1. Click "Current" button → Shows current file
+2. Click "Backup" button → Shows backup file  
+3. Click "Git Diff" button → Shows unified diff
+4. Click "Toggle Inline Diff" → Toggles word-level highlighting
+
+### Test Case 2.4: Search in Editor
+1. Click "Search (Ctrl+F)" button
+2. Type search term
+3. **Expected**: Monaco Editor highlights matches
+
+### Test Case 2.5: Restore via UI
+1. Select a file from backup list
+2. Click "Restore Latest" button
+3. **Expected**: Alert confirms restoration
+4. File is restored from latest backup
+
+### Test Case 2.6: Delete Backups via UI
+1. Select a file from backup list
+2. Click "Delete All Backups" button
+3. Confirm in dialog
+4. **Expected**: Alert confirms deletion
+5. Backups removed from list
 
 ### Complete
 
