@@ -1,0 +1,169 @@
+﻿.table {
+    margin-top: 20px;
+}
+
+.btn {
+    margin-right: 5px;
+}
+
+#monaco-container {
+    width: 100%;
+    height: 100%;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+/* Git-like diff colors */
+.monaco-diff-editor .modified {
+    background-color: rgba(40, 167, 69, 0.1); /* Green for additions */
+}
+
+.monaco-diff-editor .deleted {
+    background-color: rgba(220, 53, 69, 0.1); /* Red for deletions */
+}
+
+.monaco-diff-editor .inserted {
+    background-color: rgba(40, 167, 69, 0.15);
+}
+
+.monaco-diff-editor .removed {
+    background-color: rgba(220, 53, 69, 0.15);
+}
+
+/* Inline word diff */
+.monaco-editor .word-diff-insert {
+    background-color: rgba(0, 255, 0, 0.3);
+    text-decoration: underline;
+}
+
+.monaco-editor .word-diff-delete {
+    background-color: rgba(255, 0, 0, 0.3);
+    text-decoration: line-through;
+}
+
+/* Collapsed regions */
+.monaco-diff-editor .view-zones {
+    background-color: #f8f9fa;
+}
+
+/* Gutter */
+.monaco-editor .margin-view-overlays .line-numbers {
+    font-weight: bold;
+}
+
+#monaco-container {
+    width: 100%;
+    height: 100%;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+/* Diff line backgrounds */
+.diff-line-added {
+    background-color: rgba(0, 180, 0, 0.15) !important;
+}
+
+.diff-line-removed {
+    background-color: rgba(180, 0, 0, 0.15) !important;
+}
+
+/* Inline diff */
+.monaco-editor .view-line span span[style*="color: #6f42c1"] {
+    color: #ff79c6 !important;
+}
+/* keywords */
+.monaco-editor .view-line span span[style*="color: #79c0ff"] {
+    color: #8be9fd !important;
+}
+/* strings */
+
+/* Gutter icons */
+.codicon-add::before {
+    content: "\eb83";
+    color: #28a745;
+    font-weight: bold;
+}
+
+.codicon-remove::before {
+    content: "\eb84";
+    color: #dc3545;
+    font-weight: bold;
+}
+
+/* Hover effect */
+.monaco-editor .glyph-margin:hover {
+    background-color: rgba(255,255,255,0.1);
+}
+
+.monaco-editor .cursors-layer .cursor {
+    border-left: 2px solid #fff !important;
+}
+
+
+code {
+    font-family: 'Fira Code', 'Courier New', monospace !important;
+    line-height: 1.5;
+}
+
+    /* Ensure Prism doesn't wrap */
+    code[class*="language-"] {
+        white-space: pre !important;
+    }
+
+/* Scrollbar */
+pre::-webkit-scrollbar {
+    height: 8px;
+}
+
+pre::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 4px;
+}
+
+pre {
+    white-space: pre;
+    overflow-x: auto;
+    font-family: 'Courier New', monospace;
+    line-height: 1.4;
+    margin: 0;
+    border-radius: 6px;
+    font-size: 0.9em;
+}
+
+.bg-light {
+    background-color: #f8f9fa !important;
+}
+
+.bg-warning-subtle {
+    background-color: #fff3cd !important;
+}
+
+.bg-info-subtle {
+    background-color: #d1ecf1 !important;
+}
+
+pre {
+    margin: 0;
+    border-radius: 6px;
+    font-size: 0.9em;
+}
+
+code {
+    font-family: 'Fira Code', 'Courier New', monospace !important;
+    line-height: 1.5;
+}
+
+    /* Ensure Prism doesn't wrap */
+    code[class*="language-"] {
+        white-space: pre !important;
+    }
+
+/* Scrollbar */
+pre::-webkit-scrollbar {
+    height: 8px;
+}
+
+pre::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 4px;
+}

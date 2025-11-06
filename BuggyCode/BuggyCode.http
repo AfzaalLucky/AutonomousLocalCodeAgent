@@ -1,0 +1,6 @@
+@BuggyCode_HostAddress = http://localhost:5243
+
+GET {{BuggyCode_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

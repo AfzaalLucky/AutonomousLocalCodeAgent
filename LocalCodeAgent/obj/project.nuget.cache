@@ -1,0 +1,20 @@
+{
+  "version": 2,
+  "dgSpecHash": "plgEk2/vebc=",
+  "success": true,
+  "projectFilePath": "/Users/muhammadafzal/Downloads/AutonomousLocalCodeAgent/LocalCodeAgent/LocalCodeAgent.csproj",
+  "expectedPackageFiles": [
+    "/Users/muhammadafzal/.nuget/packages/google.protobuf/3.31.0/google.protobuf.3.31.0.nupkg.sha512",
+    "/Users/muhammadafzal/.nuget/packages/grpc.core.api/2.71.0/grpc.core.api.2.71.0.nupkg.sha512",
+    "/Users/muhammadafzal/.nuget/packages/grpc.net.client/2.71.0/grpc.net.client.2.71.0.nupkg.sha512",
+    "/Users/muhammadafzal/.nuget/packages/grpc.net.common/2.71.0/grpc.net.common.2.71.0.nupkg.sha512",
+    "/Users/muhammadafzal/.nuget/packages/microsoft.aspnetcore.openapi/9.0.9/microsoft.aspnetcore.openapi.9.0.9.nupkg.sha512",
+    "/Users/muhammadafzal/.nuget/packages/microsoft.extensions.logging.abstractions/6.0.0/microsoft.extensions.logging.abstractions.6.0.0.nupkg.sha512",
+    "/Users/muhammadafzal/.nuget/packages/microsoft.openapi/1.6.23/microsoft.openapi.1.6.23.nupkg.sha512",
+    "/Users/muhammadafzal/.nuget/packages/qdrant.client/1.15.1/qdrant.client.1.15.1.nupkg.sha512",
+    "/Users/muhammadafzal/.nuget/packages/swashbuckle.aspnetcore.swagger/9.0.0/swashbuckle.aspnetcore.swagger.9.0.0.nupkg.sha512",
+    "/Users/muhammadafzal/.nuget/packages/swashbuckle.aspnetcore.swaggergen/9.0.0/swashbuckle.aspnetcore.swaggergen.9.0.0.nupkg.sha512",
+    "/Users/muhammadafzal/.nuget/packages/swashbuckle.aspnetcore.swaggerui/9.0.0/swashbuckle.aspnetcore.swaggerui.9.0.0.nupkg.sha512"
+  ],
+  "logs": []
+}

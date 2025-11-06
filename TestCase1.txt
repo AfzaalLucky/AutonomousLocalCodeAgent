@@ -1,0 +1,253 @@
+﻿How to create a Autonomous Code Review Agent using these stacks and components.
+ 
+give me all files and folder structure with names as well implement all this step by step with minimal explanation but most the cod, use qdrant in docker other will be on locally.
+ 
+Installations:
+OLLAMA locally with LLMA, and Mistral
+.NET CORE
+Visual Studio
+Visual Code
+MS SQL
+Qudrant (Docker)
+Postman
+---
+
+### Test with Postman
+```http
+POST http://localhost:5000/api/agent/review
+Content-Type: application/json
+
+{
+  "directoryPath": "C:/path/to/your/sample-code"
+}
+
+
+### Test with Postman
+POST http://localhost:5000/api/agent/review
+Content-Type: application/json
+
+{
+  "directoryPath": "C:/path/to/sample-code"
+}
+
+
+###
+// Agents/LocalAgent.cs
+var task = $"""
+    You are an autonomous C# code reviewer.
+    Directory: {directory}
+    1. Scan all .cs files
+    2. Find bugs, style, performance issues
+    3. For each issue:
+       - Use 'auto_fix' → it will **automatically backup** original file
+       - Then apply fix
+       - Verify with 'run_code'
+    4. Final summary in <answer>...</answer>
+    """;
+
+ var task = $"""
+                    You are an autonomous C# code reviewer.
+                    Directory: {directory}
+                    1. Scan all .cs files
+                    2. Find issues
+                    3. For each:
+                       - Use 'auto_fix' → creates backup automatically
+                       - Verify with 'run_code'
+                       - If fix breaks → use 'restore_file' to revert
+                    4. Final summary in <answer>...</answer>
+                    """;
+
+var task = $"""
+                    You are an autonomous C# code reviewer.
+                    Directory: {directory}
+                    1. Scan all .cs files
+                    2. Find issues
+                    3. For each:
+                       - Use 'auto_fix' → creates backup automatically
+                       - Verify with 'run_code'
+                       - If fix breaks → use 'restore_file' to revert
+                    4. Final summary in <answer>...</answer>
+                    """;
+
+# Terminal 1
+dotnet run --project src/LocalCodeAgent
+
+# Terminal 2
+cd ui/BackupUI
+dotnet run
+
+# Terminal 1 – API
+dotnet run --project src/LocalCodeAgent
+
+# Terminal 2 – UI
+cd ui/BackupUI
+dotnet run
+
+
+## Run
+1. `docker-compose up -d`  # Qdrant
+2. `dotnet run --project src/LocalCodeAgent`  # API
+3. `dotnet run --project ui/BackupUI`  # UI (or docker-compose)
+4. Browse: https://localhost:5001/backups
+
+## UI Features
+- Load directory backups
+- View file + backup list
+- Restore latest
+- Delete all backups
+
+
+dotnet new blazor -o ui/BackupUI
+cd ui/BackupUI
+dotnet add package Microsoft.AspNetCore.Components.WebAssembly
+dotnet restore
+
+
+
+### Complete
+
+---
+
+## Prerequisites
+
+| Tool | Install |
+|------|--------|
+| **.NET 8 SDK** | [Download](https://dotnet.microsoft.com/download) |
+| **Ollama** | `curl -fsSL https://ollama.com/install.sh \| sh` |
+| **Docker** | [Install](https://docs.docker.com/get-docker/) |
+| **VS Code / Visual Studio** | Optional |
+
+---
+
+## Setup
+
+### 1. Start Ollama & Pull Models
+```bash
+ollama serve
+ollama pull llama3
+ollama pull nomic-embed-text
+
+2. Start Qdrant (Vector DB)
+bashdocker-compose up -d
+
+Qdrant runs on http://localhost:6333
+
+3. Run API
+bashcd src/LocalCodeAgent
+dotnet run
+
+API: https://localhost:5000
+
+4. Run Web UI
+bashcd ui/BackupUI
+dotnet run
+
+UI: https://localhost:5001
+
+
+Usage
+1. Review & Auto-Fix Code
+httpPOST https://localhost:5000/api/agent/review
+Content-Type: application/json
+
+{
+  "directoryPath": "C:/projects/MyApp/src"
+}
+Agent will:
+
+Scan all .cs files
+Find bugs, style, performance issues
+Auto-backup each file
+Apply fixes
+Test with dotnet run
+Restore on failure
+Save patterns to Qdrant
+
+
+2. Web UI – Backup Manager
+Go to: https://localhost:5001/backups
+Features:
+
+Enter directory → list files
+Click file → Monaco Editor
+
+Current vs Backup
+Git-style side-by-side diff
+Inline word changes
+Search (Ctrl+F)
+
+
+Restore latest backup
+Delete all backups
+
+
+Tools Used by Agent
+Tool,Purpose
+scan_local_code,Read .cs files
+run_code,Compile & test
+auto_fix,Backup + overwrite
+restore_file,Revert to backup
+list_backups,Show backup history
+save_code,Store fixes in Qdrant
+search_memory,Recall past fixes
+ToolPurposescan_local_codeRead .cs filesrun_codeCompile & testauto_fixBackup + overwriterestore_fileRevert to backuplist_backupsShow backup historysave_codeStore fixes in Qdrantsearch_memoryRecall past fixes
+
+Sample Code (Test It!)
+sample-code/BuggyService.cs
+csharppublic class BuggyService
+{
+    public int Divide(int a, int b) => a / b; // Zero div!
+
+    public void Log(string msg)
+    {
+        Console.WriteLine(msg.ToUpper(); // Missing )
+    }
+}
+Run review → Agent fixes both, backs up, tests, saves.
+
+Security & Safety
+
+Backups: code_backups/BuggyService_backup_20251106_1423.cs
+Sandbox: Code runs in isolated temp folder
+Read-only UI: No accidental edits
+Local only: No data leaves your machine
+
+
+Customization
+Change Model
+Edit OllamaService.cs:
+csharpawait _ollama.GenerateAsync(prompt, "mistral");
+Add Tools
+
+Create class → implement IAgentTool
+Register in Program.cs
+
+
+Troubleshooting
+Issue,Fix
+Ollama not responding,Run ollama serve
+Qdrant not starting,docker-compose up -d --force-recreate
+UI not loading,Clear browser cache
+File not found,Use full path: C:\projects\...
+IssueFixOllama not respondingRun ollama serveQdrant not startingdocker-compose up -d --force-recreateUI not loadingClear browser cacheFile not foundUse full path: C:\projects\...
+
+Next Steps
+Feature,Command
+Add live edit in UI,add live edit
+Compare any two backups,add compare
+Export diff as .patch,add export
+Git integration,add git
+FeatureCommandAdd live edit in UIadd live editCompare any two backupsadd compareExport diff as .patchadd exportGit integrationadd git
+
+You Now Have
+
+A self-healing, autonomous C# codebase guardian.
+
+
+Fixes bugs while you sleep
+Never loses a line
+Shows diffs like GitHub
+Runs 100% locally
+
+
+Ship safer code. Sleep better.

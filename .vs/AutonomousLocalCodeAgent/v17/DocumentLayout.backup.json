@@ -1,0 +1,172 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\ProjecTs\\Core\\AutonomousLocalCodeAgent\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{71E01582-8840-4AD3-8EC9-439F8E375D3C}|BackupUI\\BackupUI.csproj|d:\\projects\\core\\autonomouslocalcodeagent\\backupui\\pages\\backups.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{71E01582-8840-4AD3-8EC9-439F8E375D3C}|BackupUI\\BackupUI.csproj|solutionrelative:backupui\\pages\\backups.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{71E01582-8840-4AD3-8EC9-439F8E375D3C}|BackupUI\\BackupUI.csproj|d:\\projects\\core\\autonomouslocalcodeagent\\backupui\\wwwroot\\index.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{71E01582-8840-4AD3-8EC9-439F8E375D3C}|BackupUI\\BackupUI.csproj|solutionrelative:backupui\\wwwroot\\index.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{71E01582-8840-4AD3-8EC9-439F8E375D3C}|BackupUI\\BackupUI.csproj|d:\\projects\\core\\autonomouslocalcodeagent\\backupui\\wwwroot\\css\\app.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{71E01582-8840-4AD3-8EC9-439F8E375D3C}|BackupUI\\BackupUI.csproj|solutionrelative:backupui\\wwwroot\\css\\app.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8EC462FD-D22E-90A8-E5CE-7E832BA40C5D}|Solution Items{8EC462FD-D22E-90A8-E5CE-7E832BA40C5D}|D:\\ProjecTs\\Core\\AutonomousLocalCodeAgent\\TestCase1.txt||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{8EC462FD-D22E-90A8-E5CE-7E832BA40C5D}|Solution Items{8EC462FD-D22E-90A8-E5CE-7E832BA40C5D}|solutionrelative:TestCase1.txt||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5122F269-DC2E-4FA2-8EC5-F8F59680BBC0}|LocalCodeAgent\\LocalCodeAgent.csproj|d:\\projects\\core\\autonomouslocalcodeagent\\localcodeagent\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5122F269-DC2E-4FA2-8EC5-F8F59680BBC0}|LocalCodeAgent\\LocalCodeAgent.csproj|solutionrelative:localcodeagent\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5122F269-DC2E-4FA2-8EC5-F8F59680BBC0}|LocalCodeAgent\\LocalCodeAgent.csproj|d:\\projects\\core\\autonomouslocalcodeagent\\localcodeagent\\controllers\\agentcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5122F269-DC2E-4FA2-8EC5-F8F59680BBC0}|LocalCodeAgent\\LocalCodeAgent.csproj|solutionrelative:localcodeagent\\controllers\\agentcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8EC462FD-D22E-90A8-E5CE-7E832BA40C5D}|Solution Items{8EC462FD-D22E-90A8-E5CE-7E832BA40C5D}|D:\\ProjecTs\\Core\\AutonomousLocalCodeAgent\\README.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}",
+      "RelativeMoniker": "D:0:0:{8EC462FD-D22E-90A8-E5CE-7E832BA40C5D}|Solution Items{8EC462FD-D22E-90A8-E5CE-7E832BA40C5D}|solutionrelative:README.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{71E01582-8840-4AD3-8EC9-439F8E375D3C}|BackupUI\\BackupUI.csproj|d:\\projects\\core\\autonomouslocalcodeagent\\backupui\\docker-compose.yml||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{71E01582-8840-4AD3-8EC9-439F8E375D3C}|BackupUI\\BackupUI.csproj|solutionrelative:backupui\\docker-compose.yml||{8B382828-6202-11D1-8870-0000F87579D2}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 8,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:128:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:129:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:130:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{873151d0-cf2e-48cc-b4bf-ad0394f6a3c3}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "index.html",
+              "DocumentMoniker": "D:\\ProjecTs\\Core\\AutonomousLocalCodeAgent\\BackupUI\\wwwroot\\index.html",
+              "RelativeDocumentMoniker": "BackupUI\\wwwroot\\index.html",
+              "ToolTip": "D:\\ProjecTs\\Core\\AutonomousLocalCodeAgent\\BackupUI\\wwwroot\\index.html",
+              "RelativeToolTip": "BackupUI\\wwwroot\\index.html",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACIAAAAHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
+              "WhenOpened": "2025-11-06T11:01:16.191Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "TestCase1.txt",
+              "DocumentMoniker": "D:\\ProjecTs\\Core\\AutonomousLocalCodeAgent\\TestCase1.txt",
+              "RelativeDocumentMoniker": "TestCase1.txt",
+              "ToolTip": "D:\\ProjecTs\\Core\\AutonomousLocalCodeAgent\\TestCase1.txt",
+              "RelativeToolTip": "TestCase1.txt",
+              "ViewState": "AgIAADcAAAAAAAAAAAAQwEEAAAAKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003109|",
+              "WhenOpened": "2025-11-06T11:00:45.506Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "app.css",
+              "DocumentMoniker": "D:\\ProjecTs\\Core\\AutonomousLocalCodeAgent\\BackupUI\\wwwroot\\css\\app.css",
+              "RelativeDocumentMoniker": "BackupUI\\wwwroot\\css\\app.css",
+              "ToolTip": "D:\\ProjecTs\\Core\\AutonomousLocalCodeAgent\\BackupUI\\wwwroot\\css\\app.css",
+              "RelativeToolTip": "BackupUI\\wwwroot\\css\\app.css",
+              "ViewState": "AgIAAHoAAAAAAAAAAAAUwKgAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2025-11-06T10:58:32.792Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "AgentController.cs",
+              "DocumentMoniker": "D:\\ProjecTs\\Core\\AutonomousLocalCodeAgent\\LocalCodeAgent\\Controllers\\AgentController.cs",
+              "RelativeDocumentMoniker": "LocalCodeAgent\\Controllers\\AgentController.cs",
+              "ToolTip": "D:\\ProjecTs\\Core\\AutonomousLocalCodeAgent\\LocalCodeAgent\\Controllers\\AgentController.cs",
+              "RelativeToolTip": "LocalCodeAgent\\Controllers\\AgentController.cs",
+              "ViewState": "AgIAAG0AAAAAAAAAAAAswEAAAAAVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-06T10:57:44.253Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Backups.razor",
+              "DocumentMoniker": "D:\\ProjecTs\\Core\\AutonomousLocalCodeAgent\\BackupUI\\Pages\\Backups.razor",
+              "RelativeDocumentMoniker": "BackupUI\\Pages\\Backups.razor",
+              "ToolTip": "D:\\ProjecTs\\Core\\AutonomousLocalCodeAgent\\BackupUI\\Pages\\Backups.razor",
+              "RelativeToolTip": "BackupUI\\Pages\\Backups.razor",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAgwFMAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-06T10:51:15.87Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "README.md",
+              "DocumentMoniker": "D:\\ProjecTs\\Core\\AutonomousLocalCodeAgent\\README.md",
+              "RelativeDocumentMoniker": "README.md",
+              "ToolTip": "D:\\ProjecTs\\Core\\AutonomousLocalCodeAgent\\README.md",
+              "RelativeToolTip": "README.md",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABgAAAAUAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2025-11-06T10:50:35.728Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "docker-compose.yml",
+              "DocumentMoniker": "D:\\ProjecTs\\Core\\AutonomousLocalCodeAgent\\BackupUI\\docker-compose.yml",
+              "RelativeDocumentMoniker": "BackupUI\\docker-compose.yml",
+              "ToolTip": "D:\\ProjecTs\\Core\\AutonomousLocalCodeAgent\\BackupUI\\docker-compose.yml",
+              "RelativeToolTip": "BackupUI\\docker-compose.yml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAIwAIAAAADAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-11-06T10:50:14.136Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Program.cs",
+              "DocumentMoniker": "D:\\ProjecTs\\Core\\AutonomousLocalCodeAgent\\LocalCodeAgent\\Program.cs",
+              "RelativeDocumentMoniker": "LocalCodeAgent\\Program.cs",
+              "ToolTip": "D:\\ProjecTs\\Core\\AutonomousLocalCodeAgent\\LocalCodeAgent\\Program.cs",
+              "RelativeToolTip": "LocalCodeAgent\\Program.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAACwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-06T10:48:05.66Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

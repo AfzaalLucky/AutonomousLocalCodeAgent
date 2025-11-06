@@ -1,0 +1,9 @@
+### Test the new /api/agent/analyze endpoint
+POST http://localhost:5230/api/agent/analyze
+Content-Type: application/json
+
+{
+  "directoryPath": "/Users/muhammadafzal/Downloads/AutonomousLocalCodeAgent/BuggyCode"
+}
+
+###

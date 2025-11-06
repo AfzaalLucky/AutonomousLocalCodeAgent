@@ -1,0 +1,9 @@
+﻿# Existing Qdrant + add UI if dockerizing
+services:
+  #qdrant:  # Existing
+  ui:  # NEW
+    build: ./ui/BackupUI
+    ports:
+      - "5001:80"
+    depends_on:
+      - qdrant  # If needed

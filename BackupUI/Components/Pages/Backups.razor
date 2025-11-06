@@ -1,0 +1,269 @@
+@page "/backups"
+@inject HttpClient Http
+@inject IJSRuntime JS
+@using System.Net
+@using Microsoft.JSInterop
+
+<PageTitle>Backups</PageTitle>
+
+<h3>Backup Manager</h3>
+
+@if (loading)
+{
+    <p><em>Loading...</em></p>
+}
+else
+{
+    <div class="btn-group mb-2">
+        <button class="btn btn-sm btn-outline-primary" @onclick='() => SwitchView("current")'>Current</button>
+        <button class="btn btn-sm btn-outline-warning" @onclick='() => SwitchView("backup")'>Backup</button>
+        <button class="btn btn-sm btn-outline-info" @onclick='() => SwitchView("diff")'>Git Diff</button>
+        <button class="btn btn-sm btn-outline-secondary" @onclick="ToggleInlineDiff">Toggle Inline Diff</button>
+        <button class="btn btn-sm btn-secondary" @onclick="TriggerSearch">Search (Ctrl+F)</button>
+        <button class="btn btn-sm btn-success" @onclick="RestoreSelected">Restore</button>
+        <button class="btn btn-sm btn-danger" @onclick="DeleteBackupsSelected">Delete Backups</button>
+    </div>
+
+    <div id="monaco-container" style="height: 600px; border: 1px solid #ccc; border-radius: 6px;"></div>
+    <div class="mb-3">
+        <input class="form-control" @bind="directoryPath" placeholder="Enter directory path" />
+        <button class="btn btn-primary mt-2" @onclick="LoadBackups">Load Backups</button>
+    </div>
+
+    @if (backups.Any())
+    {
+        <table class="table">
+            <thead>
+            <tr>
+                <th>File</th>
+                <th>Backups</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            @foreach (var file in backups)
+            {
+                <tr>
+                    <td>@file.FileName</td>
+                    <td>
+                        <ul class="list-unstyled">
+                            @foreach (var b in file.BackupList)
+                            {
+                                <li>@b</li>
+                            }
+                        </ul>
+                    </td>
+                    <td>
+                        <button class="btn btn-sm btn-warning" @onclick="() => Restore(file.FilePath)">Restore Latest</button>
+                        <button class="btn btn-sm btn-danger" @onclick="() => Delete(file.FilePath)">Delete All Backups</button>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+        @if (selectedFile != null)
+        {
+            <div class="mt-4">
+                <h4>Viewing: @Path.GetFileName(selectedFile.Path)</h4>
+                <div class="row">
+                    <div class="col-md-4">
+                        <h6>Current</h6>
+                        <pre class="p-3 bg-light" style="height: 400px; overflow: auto;"><code class="language-csharp">@selectedFile.Current</code></pre>
+                    </div>
+                    <div class="col-md-4">
+                        <h6>Latest Backup</h6>
+                        <pre class="p-3 bg-warning-subtle" style="height: 400px; overflow: auto;"><code class="language-csharp">@selectedFile.Backup</code></pre>
+                    </div>
+                    <div class="col-md-4">
+                        <h6>Diff</h6>
+                        <pre class="p-3 bg-info-subtle" style="height: 400px; overflow: auto;"><code class="language-diff">@selectedFile.Diff</code></pre>
+                    </div>
+                </div>
+                <button class="btn btn-secondary mt-2" @onclick="() => selectedFile = null">Close</button>
+            </div>
+        }
+    }
+    else
+    {
+        <p>No backups found.</p>
+    }
+}
+
+@code {
+    private bool loading = false;
+    private string directoryPath = "";
+    private string currentView = "current";
+    private IJSObjectReference? editorModule;
+
+    private List<BackupFile> backups = new();
+    private FileViewModel? selectedFile;
+
+    private async Task RestoreSelected()
+    {
+        if (selectedFile != null)
+            await Restore(selectedFile.Path);
+    }
+
+    private async Task DeleteBackupsSelected()
+    {
+        if (selectedFile != null)
+            await Delete(selectedFile.Path);
+    }
+
+
+    private async Task ViewFile(string filePath)
+    {
+        try
+        {
+            var response = await Http.PostAsJsonAsync("api/agent/view-file", new { path = filePath });
+            var result = await response.Content.ReadFromJsonAsync<FileViewResponse>();
+            selectedFile = new FileViewModel(
+                Path: filePath,
+                Current: result?.Current ?? "",
+                Backup: result?.Backup ?? "No backup",
+                Diff: result?.Diff ?? "No changes"
+            );
+        }
+        catch
+        {
+            selectedFile = new(filePath, "Error loading file", "", "");
+        }
+    }
+
+    private async Task LoadBackups()
+    {
+        loading = true;
+        try
+        {
+            var response = await Http.PostAsJsonAsync("api/agent/list-backups", new { path = directoryPath });
+            var result = await response.Content.ReadFromJsonAsync<BackupListResponse>();
+            backups = result?.Files ?? new();
+        }
+        catch (Exception ex)
+        {
+            await JS.InvokeVoidAsync("alert", $"Error: {ex.Message}");
+        }
+        loading = false;
+    }
+
+    private async Task Restore(string filePath)
+    {
+        try
+        {
+            var response = await Http.PostAsJsonAsync("api/agent/restore-backup", new { path = filePath });
+            var result = await response.Content.ReadFromJsonAsync<BackupActionResponse>();
+            await JS.InvokeVoidAsync("alert", result?.Message ?? "Restore completed");
+            await LoadBackups();  // Refresh
+        }
+        catch (Exception ex)
+        {
+            await JS.InvokeVoidAsync("alert", $"Restore failed: {ex.Message}");
+        }
+    }
+
+    private async Task Delete(string filePath)
+    {
+        if (!await JS.InvokeAsync<bool>("confirm", "Delete all backups?"))
+            return;
+
+        try
+        {
+            var response = await Http.PostAsJsonAsync("api/agent/delete-backups", new { path = filePath });
+            var result = await response.Content.ReadFromJsonAsync<BackupActionResponse>();
+            await JS.InvokeVoidAsync("alert", result?.Message ?? "Delete completed");
+            await LoadBackups();  // Refresh
+        }
+        catch (Exception ex)
+        {
+            await JS.InvokeVoidAsync("alert", $"Delete failed: {ex.Message}");
+        }
+    }
+    private async Task SwitchView(string view)
+    {
+        currentView = view;
+        if (view == "diff" && selectedFile != null)
+        {
+            await LoadDiffContent();
+        }
+        else
+        {
+            // Fallback to single editor for non-diff (but now all use diff logic)
+            await LoadFileContent();
+        }
+    }
+
+    private async Task TriggerSearch()
+    {
+        if (editorModule != null)
+            await editorModule.InvokeVoidAsync("triggerFind");
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            editorModule = await JS.InvokeAsync<IJSObjectReference>("import", "./js/monaco.js");
+        }
+    }
+    private async Task LoadDiffContent()
+    {
+        if (selectedFile == null || editorModule == null) return;
+
+        var res = await Http.PostAsJsonAsync("api/agent/view-file", new { path = selectedFile.Path });
+        var data = await res.Content.ReadFromJsonAsync<FileViewResponse>();
+
+        var original = data?.Backup ?? "No backup";
+        var modified = data?.Current ?? "";
+
+        await editorModule.InvokeVoidAsync("setEditorContent", original, modified, "csharp");
+    }
+
+    private async Task LoadFileContent()
+    {
+        if (selectedFile == null || editorModule == null) return;
+
+        var res = await Http.PostAsJsonAsync("api/agent/view-file", new { path = selectedFile.Path });
+        var data = await res.Content.ReadFromJsonAsync<FileViewResponse>();
+
+        var content = currentView switch
+        {
+            "current" => data?.Current ?? "",
+            "backup" => data?.Backup ?? "No backup",
+            _ => data?.Current ?? ""
+        };
+
+        // For non-diff, set original/modified to same content
+        await editorModule.InvokeVoidAsync("setEditorContent", content, content, "csharp");
+    }
+
+    private async Task LoadFileContent1()
+    {
+        if (selectedFile == null || editorModule == null) return;
+
+        var res = await Http.PostAsJsonAsync("api/agent/view-file", new { path = selectedFile.Path });
+        var data = await res.Content.ReadFromJsonAsync<FileViewResponse>();
+
+        var content = currentView switch
+        {
+            "current" => data?.Current ?? "",
+            "backup" => data?.Backup ?? "No backup",
+            "diff" => data?.Diff ?? "No changes",
+            _ => ""
+        };
+
+        var language = currentView == "diff" ? "diff" : "csharp";  // Full C# support
+
+        await editorModule.InvokeVoidAsync("setEditorContent", content, language);
+    }
+
+    private async Task ToggleInlineDiff()
+    {
+        if (editorModule != null)
+            await editorModule.InvokeVoidAsync("toggleInlineDiff");
+    }
+    private record BackupListResponse(List<BackupFile> Files);
+    private record FileViewResponse(string Current, string Backup, string Diff);
+    private record BackupActionResponse(string Message);
+    private record FileViewModel(string Path, string Current, string Backup, string Diff);
+    private record BackupFile(string FilePath, string FileName, List<string> BackupList);
+}
